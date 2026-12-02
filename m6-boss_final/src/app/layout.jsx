@@ -1,4 +1,3 @@
-import "./globals.css";
 import Footer from "@/componentes/Footer";
 import Header from "@/componentes/Header";
 
