@@ -32,3 +32,14 @@ export async function obtenerObra(id) {
     const datos = await respuesta.json();
     return datos.data;
 }
+
+export async function obtenerObrasPorDepartamento(departamento) {
+    const url = `https://openaccess-api.clevelandart.org/api/artworks/?has_image=1&limit=12&department=${encodeURIComponent(departamento)}`;
+
+    const respuesta = await fetch(url, {next: { revalidate: 86400 }});
+    
+    if (!respuesta.ok) throw new Error();
+
+    const datos = await respuesta.json();
+    return datos.data;
+}

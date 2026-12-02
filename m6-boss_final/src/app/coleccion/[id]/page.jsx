@@ -1,12 +1,12 @@
 import { obtenerObra } from "@/servicios/cleveland";
 import Link from "next/link";
-import NotFound from "./not-found";
+import { notFound } from "next/navigation";
 
 export default async function Page ({ params }) {
     const { id } = await params;
 
     const obra = await obtenerObra(id);
-    if (!obra) NotFound();
+    if (!obra) notFound();
 
     return (
         <section>
