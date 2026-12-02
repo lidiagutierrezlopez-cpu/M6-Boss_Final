@@ -1,4 +1,4 @@
-export const exposiciones = [
+const exposiciones = [
     {
         slug: "antiguo-egipto",
         titulo: "Tesoros del Antiguo Egipto",
@@ -36,3 +36,4 @@ export const exposiciones = [
     },
 ];
 
+export default exposiciones;
