@@ -33,9 +33,9 @@ export async function generateMetadata({ params }) {
 
     const expo = exposiciones.find((e) => e.slug === slug);
 
-    if (!expo || !expo.title) return {title: "Exposición no encontrada"};
+    if (!expo || !expo.titulo) return {title: "Exposición no encontrada"};
 
-    return {title: expo.title, description: expo.descripcion};
+    return {title: expo.titulo, description: expo.descripcion};
 }
 
 export async function generateStaticParams() {
