@@ -12,15 +12,16 @@ export default async function Page ({ params }) {
     const obras = await obtenerObrasPorDepartamento(expo.departamento);
 
     return (
-        <section>
-            <img src={expo.imagen} alt={expo.titulo} />
-            <h1>{expo.titulo}</h1>
-            <p>{expo.descripcion}</p>
+        <section className="ficha">
+            <img className="w-full rounded-lg max-h-70vh object-contain" src={expo.imagen} alt={expo.titulo} />
+            <div className="space-y-2">
+                <h1>{expo.titulo}</h1>
+                <p>{expo.descripcion}</p>
 
-            <Link href={`/reservas?exposicion=${expo.slug}`}>
-                Reservar visita
-            </Link>
-
+                <Link className="enlace" href={`/reservas?exposicion=${expo.slug}`}>
+                    Reservar visita
+                </Link>
+            </div>
             {obras.map((obra) => (
                 <TarjetaObra key={obra.id} obra={obra} />
             ))}
