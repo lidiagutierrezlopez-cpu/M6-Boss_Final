@@ -14,7 +14,7 @@ export default function FormularioReserva ({ exposicionInicial }) {
 
     function manejarCasilla(slug) {
         if (formulario.exposiciones.includes(slug)) {
-            setFormulario({...formulario, exposiciones: formulario.exposiciones.filter((e) => e.slug === slug)})
+            setFormulario({...formulario, exposiciones: formulario.exposiciones.filter((s) => s !== slug)});
         } else {
             setFormulario({...formulario, exposiciones: [...formulario.exposiciones, slug]})
         }
@@ -22,6 +22,7 @@ export default function FormularioReserva ({ exposicionInicial }) {
 
     async function manejarEnvio(e) {
         e.preventDefault();
+        setEnviado(false)
 
         const datos = {...formulario, entradas: Number(formulario.entradas)};
         const resultado = esquemaReserva.safeParse(datos);
@@ -38,31 +39,43 @@ export default function FormularioReserva ({ exposicionInicial }) {
         }
         setError("");
         setEnviado(true);
-        setFormulario({nombre: "", email: "", fecha: "", entradas: 1, exposiciones: []})
+        setFormulario({nombre: "", email: "", fecha: "", entradas: 1, exposiciones: []});
     }
 
     return (
-        <form onSubmit={manejarEnvio}>
-            <label htmlFor="nombre">Nombre</label>
-            <input id="nombre" name="nombre" type="text" value={formulario.nombre} onChange={manejarCambio} />
-            <label htmlFor="email">Email</label>
-            <input id="email" name="email" type="email" value={formulario.email} onChange={manejarCambio} />
-            <label htmlFor="entradas">Entradas</label>
-            <input id="entradas" name="entradas" type="number" min="1" max="10" value={formulario.entradas} onChange={manejarCambio} />
-            <label htmlFor="fecha">Fecha</label>
-            <input id="fecha" name="fecha" type="date" value={formulario.fecha} onChange={manejarCambio} />
+        <form className="tarjeta p-6 max-w-xl space-y-4" onSubmit={manejarEnvio}>
+            <div>
+                <label className="etiqueta" htmlFor="nombre">Nombre</label>
+                <input className="campo" id="nombre" name="nombre" type="text" value={formulario.nombre} onChange={manejarCambio} />
+            </div>
+            <div>
+                <label className="etiqueta" htmlFor="email">Email</label>
+                <input className="campo" id="email" name="email" type="email" value={formulario.email} onChange={manejarCambio} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                    <label className="etiqueta" htmlFor="entradas">Entradas</label>
+                    <input className="campo" id="entradas" name="entradas" type="number" min="1" max="10" value={formulario.entradas} onChange={manejarCambio} />
+                </div>
+                <div>
+                    <label className="etiqueta" htmlFor="fecha">Fecha</label>
+                    <input className="campo" id="fecha" name="fecha" type="date" value={formulario.fecha} onChange={manejarCambio} />
+                </div>
+            </div>
 
-            <p>Exposiciones</p>
-            {exposiciones.map((expo) => (
-                <label key={expo.slug}>
-                    <input type="checkbox" checked={formulario.exposiciones.includes(expo.slug)} onChange={() => manejarCasilla(expo.slug)} />
-                    {expo.titulo}
-                </label>
-            ))}
+            <fieldset className="space-y-2">
+                <legend className="etiqueta">Exposiciones</legend>
+                {exposiciones.map((expo) => (
+                    <label className="flex items-center gap-2" key={expo.slug}>
+                        <input className="accent-acento" type="checkbox" checked={formulario.exposiciones.includes(expo.slug)} onChange={() => manejarCasilla(expo.slug)} />
+                        {expo.titulo}
+                    </label>
+                ))}
+            </fieldset>
 
-            {error && <p>{error}</p>}
-            {enviado && <p>Reserva confirmada</p>}
-            <button type="submit">Reservar</button>
+            {error && <p className="text-error text-sm">{error}</p>}
+            {enviado && <p className="text-exito text-sm">Reserva confirmada</p>}
+            <button className="boton" type="submit">Reservar</button>
         </form>
     );
 }
