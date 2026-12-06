@@ -15,15 +15,19 @@ export default function CarruselExposiciones(){
     }
 
     return (
-        <section>
+        <section className="seccion">
             <h2>Exposiciones</h2>
-            <Link href={`/reservas?exposicion=${actual.slug}`}>
-                <img src={actual.imagen} alt={actual.titulo} />
-                <h3>{actual.titulo}</h3>
-                <p>{actual.descripcion}</p>
+            <Link className="tarjeta block" href={`/reservas?exposicion=${actual.slug}`}>
+                <img className="w-full aspect-video object-cover" src={actual.imagen} alt={actual.titulo} />
+                <div className="p-6">
+                    <h3>{actual.titulo}</h3>
+                    <p className="text-suave">{actual.descripcion}</p>
+                </div>
             </Link>
-            <button onClick={anterior}>←</button>
-            <button onClick={siguiente}>→</button>
+            <div className="flex justify-center gap-4 mt-4">
+                <button className="boton" aria-label="Exposición anterior" onClick={anterior}>←</button>
+                <button className="boton"aria-label="Exposición siguiente" onClick={siguiente}>→</button>
+            </div>
         </section>
     );
 }

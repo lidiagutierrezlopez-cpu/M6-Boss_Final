@@ -1,11 +1,13 @@
+import Link from "next/link";
 import ObraDelDia from "@/componentes/ObraDelDia";
 import CarruselExposiciones from "@/componentes/CarruselExposiciones";
 
 export default function Home() {
     return (
-        <section>
+        <section className="seccion text-center">
             <h1>Museo en tu bolsillo</h1>
-            <p>...</p>
+            <p className="text-lg text-suave max-w-2xl mx-auto">...</p>
+            <Link className="boton mt-6" href="/coleccion">Explorar la colección</Link>
             <ObraDelDia />
             <CarruselExposiciones />
         </section>
