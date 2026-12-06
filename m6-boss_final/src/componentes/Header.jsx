@@ -2,14 +2,16 @@ import Link from "next/link";
 
 export default function Header() {
     return (
-        <nav>
-            <Link href="/" className="inline-block m-1 px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600">Inicio</Link>
-            <div>
-                <Link href="/coleccion" className="inline-block m-1 px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600">Colección</Link>
-                <Link href="/exposiciones" className="inline-block m-1 px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600">Exposiciones</Link>
-                <Link href="/reservas" className="inline-block m-1 px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600">Reservas</Link>
-                <Link href="/mis-favoritas" className="inline-block m-1 px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600">Mis Favoritas</Link>
+        <header className="bg-superficie border-b border-borde sticky top-0 z-10">
+            <div className="contenedor flex items-center justify-between py-4">
+                <Link href="/" className="enlace font-titulo text-2xl">Museo en tu bolsillo</Link>
+                <nav className="flex gap-6 flex-wrap">
+                    <Link href="/coleccion" className="enlace">Colección</Link>
+                    <Link href="/exposiciones" className="enlace">Exposiciones</Link>
+                    <Link href="/reservas" className="enlace">Reservas</Link>
+                    <Link href="/mis-favoritas" className="enlace">Mis Favoritas</Link>
+                </nav>
             </div>
-        </nav>
-    )
+        </header>
+    );
 }

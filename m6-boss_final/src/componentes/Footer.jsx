@@ -1,10 +1,10 @@
-import Link from "next/link";
-
 export default function Footer() {
     return (
-        <nav>
-            <h2>Museo en tu bolsillo</h2>
-            <p>Lidia Gutiérrez López</p>
-        </nav>
-    )
+        <footer className="border-t border-borde">
+            <div className="contenedor py-6 text-sm text-suave">
+                <h2>Museo en tu bolsillo</h2>
+                <p>Lidia Gutiérrez López</p>
+            </div>
+        </footer>
+    );
 }
