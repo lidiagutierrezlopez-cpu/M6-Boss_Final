@@ -1,6 +1,6 @@
 import Footer from "@/componentes/Footer";
 import Header from "@/componentes/Header";
-
+import "./globals.css";
 
 export const metadata = {title: "Museo en tu bolsillo"};
 

@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+    --color-fondo: #F7F3EC;
+    --color-superficie: #FFFDF8;
+    --color-texto: #1F1D1A;
+    --color-suave: #6B645A;
+    --color-borde: #E2D9CA;
+    --color-acento: #8C6A3F;
+    --color-acento-oscuro: #6E5230;
+    --color-error: #B91C1C;
+    --color-exito: #15803D;
+
+    --font-titulo: "Playfair Display", serif;
+    --font-texto: "Inter", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --color-fondo: #12141C;
+        --color-superficie: #1D2030;
+        --color-texto: #EDE6D6;
+        --color-suave: #A39E93;
+        --color-borde: #2E3245;
+        --color-acento: #D4AF6A;
+        --color-acento-oscuro: #B8944F;
+        --color-error: #F87171;
+        --color-exito: #4ADE80;
+    }
+}
+
+@layer base {
+    body {
+        @apply bg-fondo text-texto font-texto antialiased;
+    }
+    h1 {
+        @apply font-titulo text-5xl font-bold mb-4;
+    }
+    h2 {
+        @apply font-titulo text-3xl font-semibold mb-3;
+    }
+    h3 {
+        @apply font-titulo text-xl font-semibold;
+    }
+    a {
+        @apply transition-colors;
+    }
+    button {
+        @apply cursor-pointer;
+    }
+}
