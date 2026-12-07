@@ -1,4 +1,4 @@
-export default function CollectionLayout({ children }) {
+export default function LayoutColeccion({ children }) {
     return (
         <>
             <h1>Colección</h1>

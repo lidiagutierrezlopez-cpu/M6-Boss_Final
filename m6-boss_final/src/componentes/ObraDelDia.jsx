@@ -18,10 +18,11 @@ export default async function ObraDelDia (){
         <section className="seccion">
             <h2>Obra del día</h2>
             <Link className="ficha tarjeta p-6" href={`/coleccion/${obra.id}`}>
-                <img className="w-full rounded-lg max-h-60vh object-contain" src={obra.images.web.url} alt={obra.title} />
+                <img className="w-full rounded-lg max-h-[70vh] object-contain" src={obra.images.web.url} alt={obra.title} />
                 <div>
                     <h3>{obra.title}</h3>
                     <p className="text-suave">{obra.creators[0]?.description ?? "Autor desconocido"}</p>
+                    <p>{obra.description}</p>
                 </div>
             </Link>
         </section>

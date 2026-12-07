@@ -16,17 +16,27 @@ export default function CarruselExposiciones(){
 
     return (
         <section className="seccion">
-            <h2>Exposiciones</h2>
-            <Link className="tarjeta block" href={`/reservas?exposicion=${actual.slug}`}>
-                <img className="w-full aspect-video object-cover" src={actual.imagen} alt={actual.titulo} />
-                <div className="p-6">
-                    <h3>{actual.titulo}</h3>
-                    <p className="text-suave">{actual.descripcion}</p>
+            <div>
+                <h2>Exposiciones</h2>
+                <div className="tarjeta relative">
+                    <Link className="block" href={`/exposiciones/${actual.slug}`}>
+                        <img className="w-full h-[50vh] object-cover" src={actual.imagen} alt={actual.titulo} />
+                    </Link>
+
+                    <button type="button" className="boton-circulo absolute top-1/2 -translate-y-1/2 left-3" aria-label="Exposición anterior" onClick={anterior}>←</button>
+                    <button type="button" className="boton-circulo absolute top-1/2 -translate-y-1/2 right-3" aria-label="Exposición siguiente" onClick={siguiente}>→</button>   
                 </div>
-            </Link>
-            <div className="flex justify-center gap-4 mt-4">
-                <button className="boton" aria-label="Exposición anterior" onClick={anterior}>←</button>
-                <button className="boton"aria-label="Exposición siguiente" onClick={siguiente}>→</button>
+                <div className="p-4 flex items-start justify-between gap-4 relative">
+                    <Link className="block" href={`/exposiciones/${actual.slug}`}>
+                        <h3>{actual.titulo}</h3>
+                    </Link>
+
+                    <Link className="enlace text-sm shrink-0" href={`/reservas?exposicion=${actual.slug}`}>
+                        Reservar visita
+                    </Link>
+                </div>
+                <p className="text-sm text-suave">{actual.descripcion}</p>
+
             </div>
         </section>
     );

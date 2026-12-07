@@ -23,6 +23,6 @@ export default function BotonFavorito ({ obra }) {
     }
 
     return (
-        <button className="boton-corazon" type="button" onClick={alternar} aria-label={esFavorita ? "Quitar de favoritas" : "Añadir a favoritas"}>{esFavorita ? "♥" : "♡"}</button>
+        <button className="boton-circulo" type="button" onClick={alternar} aria-label={esFavorita ? "Quitar de favoritas" : "Añadir a favoritas"}>{esFavorita ? "♥" : "♡"}</button>
     );
 }
