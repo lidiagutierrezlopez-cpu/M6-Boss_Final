@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Museo en tu bolsillo
 
-## Getting Started
+Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entregas anteriores de la asignatura: la galería que consume la API del Cleveland Museum of Art (M2), el formulario de reservas con validación (M4) y el estilo con Tailwind CSS (M5).
 
-First, run the development server:
+## Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Inicio:** obra del día (cambia cada 24 horas) y carrusel de exposiciones.
+- **Colección:** obras de la API de Cleveland con buscador.
+- **Ficha de obra** (`/coleccion/[id]`): imagen, autor, fecha, técnica, departamento y descripción.
+- **Exposiciones** (`/exposiciones/[slug]`): cinco salas temáticas, cada una con las obras de un departamento del museo.
+- **Reservas:** formulario para reservar una visita a una o varias exposiciones. Si entras desde el carrusel, la exposición ya viene marcada.
+- **Mis reservas:** lista de reservas hechas, con opción de cancelarlas.
+- **Mis favoritas:** obras guardadas con el botón del corazón.
+- Modo oscuro automático según el sistema.
+- Páginas propias para errores y para rutas que no existen.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rutas
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Ruta | Tipo | Qué hace |
+|---|---|---|
+| `/` | Servidor | Inicio con obra del día y carrusel |
+| `/coleccion` | Servidor | Lista de obras y buscador (`?busqueda=`) |
+| `/coleccion/[id]` | Servidor | Ficha de una obra, con `notFound()` si no existe |
+| `/exposiciones` | Estática | Lista de exposiciones |
+| `/exposiciones/[slug]` | Estática | Exposición prerenderizada con `generateStaticParams` |
+| `/reservas` | Servidor + formulario cliente | Nueva reserva (`?exposicion=` la marca) |
+| `/reservas/mis-reservas` | Dinámica | Reservas guardadas |
+| `/mis-favoritas` | Servidor + lista cliente | Obras favoritas |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## API propia
 
-## Learn More
+| Método | Ruta | Respuestas |
+|---|---|---|
+| `GET` | `/api/reservas` | 200 con la lista de reservas |
+| `POST` | `/api/reservas` | 201 con la reserva creada, 400 si los datos no son válidos |
+| `DELETE` | `/api/reservas/[id]` | 200 con la reserva borrada, 404 si no existe |
 
-To learn more about Next.js, take a look at the following resources:
+La API la consume la propia app: el formulario hace el `POST` y el botón de cancelar hace el `DELETE`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Servidor y cliente
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Todo es Server Component por defecto. Solo llevan `'use client'` los componentes que necesitan interactividad o APIs del navegador:
 
-## Deploy on Vercel
+- `CarruselExposiciones`: estado del índice y botones.
+- `FormularioReserva`: estado del formulario y envío a la API.
+- `BotonCancelar`: llama al `DELETE` y refresca la página con `router.refresh()`.
+- `BotonFavorito` y `ListaFavoritas`: usan `localStorage`, que solo existe en el navegador.
+- `error.jsx`: Next lo exige.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Autopsia
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 1. Dónde guardar las reservas
+
+**Problema:** la API y la página de "Mis reservas" tenían que ver los mismos datos.
+**Alternativa descartada:** un `const reservas = []` en un módulo. El temario explica que Next empaqueta por separado las páginas y los Route Handlers, así que cada uno tendría su propia copia y lo creado por la API no aparecería en la página.
+**Decisión:** guardar el array en `globalThis`. Además, en "Mis reservas" uso `force-dynamic` para que no se genere una sola vez en el build con la lista vacía.
+
+### 2. El buscador de la colección sin `'use client'`
+
+**Alternativa descartada:** un buscador con `useState` que actualizase la lista en el cliente.
+**Decisión:** un `<form method="get">` normal. Al enviarlo, la URL cambia a `/coleccion?busqueda=...`, y la página de servidor lee `searchParams` y vuelve a pedir las obras. Así la colección entera sigue siendo de servidor y funciona sin JavaScript en el navegador.
+
+### 3. Un 404 real en la ficha de obra
+
+**Problema:** al tener `loading.jsx` en `coleccion/`, la respuesta de `/coleccion/99999` empezaba a enviarse con estado 200 antes de que `notFound()` se ejecutara. Se veía mi página de "no encontrada", pero el estado HTTP no era 404.
+**Decisión:** mover el listado y su `loading.jsx` a un grupo de rutas `coleccion/(listado)/`. La URL sigue siendo `/coleccion`, y la ficha ya devuelve un 404 de verdad.
+
+### 4. Leer las favoritas de `localStorage`
+
+**Problema:** `localStorage` no existe en el servidor, y los componentes de cliente también se renderizan primero allí.
+**Decisión:** leerlo dentro de un `useEffect`, que solo se ejecuta en el navegador. React avisa de que llamar a `setState` en un efecto provoca un segundo render, pero aquí es justo lo que hace falta, así que desactivé esa regla solo en esa línea.
+
+### 5. Modo oscuro sin `dark:`
+
+**Alternativa descartada:** un botón para cambiar de modo, porque habría necesitado un componente de cliente más y guardar la elección en `localStorage`.
+**Decisión:** los colores del `@theme` tienen nombres según su función (`fondo`, `superficie`, `acento`...), y en modo oscuro solo cambio el valor de esas variables con `prefers-color-scheme`. Así no hay ninguna clase `dark:` en el código, y todos los componentes se adaptan solos.
+
+## Uso de IA
+
+Hice el proyecto a mano, usando Claude como consultora. Le pedía que me explicara qué tenía que escribir en cada parte, sin darme el código hecho. Yo escribía el código y se lo pasaba para que lo revisara, y corregía lo que me señalaba. El código lo escribí yo, salvo tres cosas que me dio directamente: el archivo `postcss.config.mjs` (configuración fija), el array de datos de las exposiciones y una línea del `filter` de las casillas del formulario.
+
+Decisiones que tomé yo, descartando propuestas de la IA:
+
+- Quité el enlace "reservar visita para ver esta obra" en las fichas, porque no todas las obras están en una exposición.
+- Dejé el botón de favoritas solo con el corazón, sin texto.
+- Puse las flechas del carrusel sobre la imagen para que se vea entero sin hacer scroll.
