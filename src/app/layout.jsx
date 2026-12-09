@@ -15,7 +15,6 @@ export default function RootLayout({ children }) {
                             <Link href="/coleccion" className="enlace">Colección</Link>
                             <Link href="/exposiciones" className="enlace">Exposiciones</Link>
                             <Link href="/reservas" className="enlace">Reservas</Link>
-                            <Link href="/mis-favoritas" className="enlace">Mis Favoritas</Link>
                         </nav>
                     </div>
                 </header>
@@ -30,7 +29,7 @@ export default function RootLayout({ children }) {
                         <p>Lidia Gutiérrez López</p>
                     </div>
                 </footer>
-                
+
             </body>
         </html>
     );

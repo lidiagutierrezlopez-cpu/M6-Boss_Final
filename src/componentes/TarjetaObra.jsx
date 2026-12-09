@@ -1,5 +1,4 @@
 import Link from "next/link";
-import BotonFavorito from "./BotonFavorito";
 
 export default function TarjetaObra ({ obra }){
     return (
