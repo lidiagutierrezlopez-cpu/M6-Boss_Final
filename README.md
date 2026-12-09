@@ -10,7 +10,6 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 - **Exposiciones** (`/exposiciones/[slug]`): cinco salas temáticas, cada una con las obras de un departamento del museo.
 - **Reservas:** formulario para reservar una visita a una o varias exposiciones. Si entras desde el carrusel, la exposición ya viene marcada.
 - **Mis reservas:** lista de reservas hechas, con opción de cancelarlas.
-- **Mis favoritas:** obras guardadas con el botón del corazón.
 - Modo oscuro automático según el sistema.
 - Páginas propias para errores y para rutas que no existen.
 
@@ -25,7 +24,6 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 | `/exposiciones/[slug]` | Estática | Exposición prerenderizada con `generateStaticParams` |
 | `/reservas` | Servidor + formulario cliente | Nueva reserva (`?exposicion=` la marca) |
 | `/reservas/mis-reservas` | Dinámica | Reservas guardadas |
-| `/mis-favoritas` | Servidor + lista cliente | Obras favoritas |
 
 ## API propia
 
@@ -44,7 +42,6 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 - `CarruselExposiciones`: estado del índice y botones.
 - `FormularioReserva`: estado del formulario y envío a la API.
 - `BotonCancelar`: llama al `DELETE` y refresca la página con `router.refresh()`.
-- `BotonFavorito` y `ListaFavoritas`: usan `localStorage`, que solo existe en el navegador.
 - `error.jsx`: Next lo exige.
 
 ## Autopsia
@@ -65,12 +62,7 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 **Problema:** al tener `loading.jsx` en `coleccion/`, la respuesta de `/coleccion/99999` empezaba a enviarse con estado 200 antes de que `notFound()` se ejecutara. Se veía mi página de "no encontrada", pero el estado HTTP no era 404.
 **Decisión:** mover el listado y su `loading.jsx` a un grupo de rutas `coleccion/(listado)/`. La URL sigue siendo `/coleccion`, y la ficha ya devuelve un 404 de verdad.
 
-### 4. Leer las favoritas de `localStorage`
-
-**Problema:** `localStorage` no existe en el servidor, y los componentes de cliente también se renderizan primero allí.
-**Decisión:** leerlo dentro de un `useEffect`, que solo se ejecuta en el navegador. React avisa de que llamar a `setState` en un efecto provoca un segundo render, pero aquí es justo lo que hace falta, así que desactivé esa regla solo en esa línea.
-
-### 5. Modo oscuro sin `dark:`
+### 4. Modo oscuro sin `dark:`
 
 **Alternativa descartada:** un botón para cambiar de modo, porque habría necesitado un componente de cliente más y guardar la elección en `localStorage`.
 **Decisión:** los colores del `@theme` tienen nombres según su función (`fondo`, `superficie`, `acento`...), y en modo oscuro solo cambio el valor de esas variables con `prefers-color-scheme`. Así no hay ninguna clase `dark:` en el código, y todos los componentes se adaptan solos.
@@ -82,5 +74,4 @@ Hice el proyecto a mano, usando Claude como consultora. Le pedía que me explica
 Decisiones que tomé yo, descartando propuestas de la IA:
 
 - Quité el enlace "reservar visita para ver esta obra" en las fichas, porque no todas las obras están en una exposición.
-- Dejé el botón de favoritas solo con el corazón, sin texto.
 - Puse las flechas del carrusel sobre la imagen para que se vea entero sin hacer scroll.

@@ -9,9 +9,6 @@ export default function TarjetaObra ({ obra }){
                 <p className="font-semibold line-clamp-2">{obra.title}</p>
                 <p className="text-sm text-suave">{obra.creators[0]?.description ?? "Autor desconocido"}</p>
             </Link>
-            <div className="absolute top-4 right-4">
-                <BotonFavorito obra={{ id: obra.id, title: obra.title, images: obra.images, creators: obra.creators }} />
-            </div>
         </div>
     );
 }

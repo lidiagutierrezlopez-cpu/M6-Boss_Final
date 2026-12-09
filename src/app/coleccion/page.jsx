@@ -7,6 +7,7 @@ export default async function Page ({ searchParams }) {
 
     return (
         <>
+            <h1>Colección</h1>
             <form className="flex gap-2 mb-8" method="get">
                 <input className="campo max-w-md" name="busqueda" placeholder="Escribe aquí..." defaultValue={busqueda}></input>
                 <button className="boton">Buscar</button>
