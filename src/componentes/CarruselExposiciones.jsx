@@ -1,9 +1,8 @@
 'use client';
 import { useState } from "react";
 import Link from "next/link";
-import exposiciones from "@/datos/exposiciones";
 
-export default function CarruselExposiciones(){
+export default function CarruselExposiciones({ exposiciones }){
     const [indice, setIndice] = useState(0);
     const actual = exposiciones[indice];
 
