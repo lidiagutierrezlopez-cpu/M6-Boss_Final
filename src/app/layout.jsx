@@ -1,7 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 
-export const metadata = {title: "Museo en tu bolsillo", description: ""};
+export const metadata = {title: "Museo en tu bolsillo", description: "Museo digital"};
 
 export default function RootLayout({ children }) {
     return (

@@ -57,12 +57,7 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 **Alternativa descartada:** un buscador con `useState` que actualizase la lista en el cliente.
 **Decisión:** un `<form method="get">` normal. Al enviarlo, la URL cambia a `/coleccion?busqueda=...`, y la página de servidor lee `searchParams` y vuelve a pedir las obras. Así la colección entera sigue siendo de servidor y funciona sin JavaScript en el navegador.
 
-### 3. Un 404 real en la ficha de obra
-
-**Problema:** al tener `loading.jsx` en `coleccion/`, la respuesta de `/coleccion/99999` empezaba a enviarse con estado 200 antes de que `notFound()` se ejecutara. Se veía mi página de "no encontrada", pero el estado HTTP no era 404.
-**Decisión:** mover el listado y su `loading.jsx` a un grupo de rutas `coleccion/(listado)/`. La URL sigue siendo `/coleccion`, y la ficha ya devuelve un 404 de verdad.
-
-### 4. Modo oscuro sin `dark:`
+### 3. Modo oscuro sin `dark:`
 
 **Alternativa descartada:** un botón para cambiar de modo, porque habría necesitado un componente de cliente más y guardar la elección en `localStorage`.
 **Decisión:** los colores del `@theme` tienen nombres según su función (`fondo`, `superficie`, `acento`...), y en modo oscuro solo cambio el valor de esas variables con `prefers-color-scheme`. Así no hay ninguna clase `dark:` en el código, y todos los componentes se adaptan solos.

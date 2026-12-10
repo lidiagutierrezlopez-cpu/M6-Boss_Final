@@ -13,7 +13,7 @@ export default async function Page ({ params }) {
 
     return (
         <section className="ficha">
-            <img className="w-full rounded-lg max-h-70vh object-contain" src={expo.imagen} alt={expo.titulo} />
+            <img className="w-full rounded-lg max-h-[70vh] object-contain" src={expo.imagen} alt={expo.titulo} />
             <div className="space-y-2">
                 <h1>{expo.titulo}</h1>
                 <p>{expo.descripcion}</p>

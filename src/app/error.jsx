@@ -3,7 +3,7 @@
 export default function Error({ error, reset }) {
     return (
         <div>
-            <p>Error</p>
+            <h2>Algo ha fallado</h2>
             <button onClick={() => reset()}>Reintentar</button>
         </div>
     );

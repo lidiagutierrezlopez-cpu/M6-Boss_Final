@@ -10,7 +10,7 @@ export default async function Page ({ params }) {
 
     return (
         <section className="ficha">
-            <img className="w-full rounded-lg max-h-70vh object-contain" src={obra.images.web.url} alt={obra.title} />
+            <img className="w-full rounded-lg max-h-[70vh] object-contain" src={obra.images.web.url} alt={obra.title} />
             <div className="space-y-2">
                 <div className="flex items-start justify-between gap-4">
                     {obra.title && <h2>{obra.title}</h2>}

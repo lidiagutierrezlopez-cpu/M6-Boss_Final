@@ -5,7 +5,7 @@ export default async function Page ({ searchParams }) {
 
     return (
         <section>
-            <h1>Reservar visita</h1>
+            <h2>Reservar visita</h2>
             <FormularioReserva exposicionInicial={exposicion}/>
         </section>
     );

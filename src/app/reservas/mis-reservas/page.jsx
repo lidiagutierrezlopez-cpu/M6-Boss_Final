@@ -22,7 +22,7 @@ export default function Page () {
                     <p>Fecha: {r.fecha}</p>
                     <p>Entradas: {r.entradas}</p>
                     <p className="text-sm text-suave">{r.email}</p>
-                    <p>Exposiciones: {r.exposiciones.map((slug) => exposiciones.find((e) => e.slug === slug).titulo).join(", ")}</p>
+                    <p>Exposiciones: {r.exposiciones.map((slug) => exposiciones.find((e) => e.slug === slug)?.titulo).join(", ")}</p>
                     <BotonCancelar id={r.id} />
                 </article>
             ))}
