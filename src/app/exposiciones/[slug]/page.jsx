@@ -4,6 +4,8 @@ import { obtenerObrasPorDepartamento } from "@/servicios/cleveland";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+export const dynamicParams = false;
+
 export default async function Page ({ params }) {
     const { slug } = await params;
     const expo = exposiciones.find((e) => e.slug === slug);

@@ -24,7 +24,7 @@ export async function obtenerObras(busqueda) {
 export async function obtenerObra(id) {
     const url = `https://openaccess-api.clevelandart.org/api/artworks/${id}`;
     
-    const respuesta = await fetch(url);
+    const respuesta = await fetch(url, {next: { revalidate: 86400 }});
     
     if(respuesta.status === 404) return null;
     if (!respuesta.ok) throw new Error();
