@@ -7,8 +7,9 @@ export function GET () {
 }
 
 export async function POST (request) {
+    let datos;
     try {
-        const datos = await request.json();
+        datos = await request.json();
     } catch {
         return NextResponse.json({error: "El cuerpo de la petición no es válido"}, {status: 400});
     }
