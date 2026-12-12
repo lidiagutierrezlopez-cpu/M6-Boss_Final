@@ -13,7 +13,7 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 - **Reservas:** formulario para reservar una visita a una o varias exposiciones. Si entras desde el carrusel, la exposición ya viene marcada.
 - **Mis reservas:** lista de reservas hechas, con opción de cancelarlas.
 - Modo oscuro automático según el sistema.
-- Páginas propias para errores y para rutas que no existen.
+- Páginas propias para errores y para rutas que no existen. Si falla la API de Cleveland en la colección o en una exposición, solo esa parte muestra un aviso y el resto de la página sigue funcionando.
 
 ## Rutas
 
@@ -32,20 +32,22 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 | Método | Ruta | Respuestas |
 |---|---|---|
 | `GET` | `/api/reservas` | 200 con la lista de reservas |
-| `POST` | `/api/reservas` | 201 con la reserva creada, 400 si los datos no son válidos |
+| `POST` | `/api/reservas` | 201 con la reserva creada, 400 si los datos no son válidos o el cuerpo no es JSON |
 | `GET` | `/api/reservas/[id]` | 200 con la reserva, 404 si no existe |
 | `DELETE` | `/api/reservas/[id]` | 204 sin contenido, 404 si no existe |
 
-La API la consume la propia app: el formulario hace el `POST` y el botón de cancelar hace el `DELETE`.
+La API la consume la propia app: el formulario hace el `POST` y el botón de cancelar hace el `DELETE`. El esquema de validación con Zod está en `datos/esquemaReserva.js` y lo usan tanto el formulario como la API.
 
 ## Servidor y cliente
 
 Todo es Server Component por defecto. Solo llevan `'use client'` los componentes que necesitan interactividad o APIs del navegador:
 
-- `CarruselExposiciones`: estado del índice y botones.
+- `CarruselExposiciones`: estado del índice y botones. Recibe las exposiciones por props desde la página de servidor.
 - `FormularioReserva`: estado del formulario y envío a la API.
 - `BotonCancelar`: llama al `DELETE` y refresca la página con `router.refresh()`.
 - `error.jsx`: Next lo exige.
+
+Uso `<img>` en lugar de `next/image` porque ese componente queda fuera del temario de la unidad, y las imágenes de Cleveland requerirían configurar dominios externos.
 
 ## Autopsia
 
@@ -60,7 +62,12 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 **Alternativa descartada:** un buscador con `useState` que actualizase la lista en el cliente.
 **Decisión:** un `<form method="get">` normal. Al enviarlo, la URL cambia a `/coleccion?busqueda=...`, y la página de servidor lee `searchParams` y vuelve a pedir las obras. Así la colección entera sigue siendo de servidor y funciona sin JavaScript en el navegador.
 
-### 3. Modo oscuro sin `dark:`
+### 3. Un 404 real en las rutas dinámicas
+
+**Problema:** con `loading.jsx` en `coleccion/`, la respuesta de `/coleccion/99999` empezaba a enviarse con estado 200 antes de que `notFound()` se ejecutara. Se veía mi página de "no encontrada", pero el estado HTTP no era 404.
+**Decisión:** mover el listado y su `loading.jsx` al grupo de rutas `coleccion/(listado)/`. La URL sigue siendo `/coleccion`, y la ficha devuelve un 404 de verdad. En las exposiciones uso `dynamicParams = false`: como todas se prerenderizan con `generateStaticParams`, cualquier slug que no esté en la lista da 404 directamente.
+
+### 4. Modo oscuro sin `dark:`
 
 **Alternativa descartada:** un botón para cambiar de modo, porque habría necesitado un componente de cliente más y guardar la elección en `localStorage`.
 **Decisión:** los colores del `@theme` tienen nombres según su función (`fondo`, `superficie`, `acento`...), y en modo oscuro solo cambio el valor de esas variables con `prefers-color-scheme`. Así no hay ninguna clase `dark:` en el código, y todos los componentes se adaptan solos.

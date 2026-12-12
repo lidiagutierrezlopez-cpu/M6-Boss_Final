@@ -35,9 +35,9 @@ export default async function Page ({ params }) {
             </section>
 
             <h2 className="mt-6 mb-4">Obras de la exposición</h2>
+            {hayError && <p className="text-suave">No se han podido cargar las obras. Inténtalo más tarde.</p>}
+            {!hayError && obras.length === 0 && <p className="text-suave">No se han encontrado obras</p>}
             <div className="cuadricula">
-                {hayError && <p className="text-suave">No se han podido cargar las obras. Inténtalo más tarde.</p>}
-                {!hayError && obras.length === 0 && <p className="text-suave">No se han encontrado obras</p>}
                 {!hayError && obras.length !== 0 && obras.map((obra) => (
                     <TarjetaObra key={obra.id} obra={obra} />
                 ))}
