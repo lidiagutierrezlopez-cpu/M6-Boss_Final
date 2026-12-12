@@ -1,6 +1,7 @@
 'use client';
 import { useState } from "react";
 import { esquemaReserva } from "@/datos/esquemaReserva";
+import exposiciones from "@/datos/exposiciones";
 
 export default function FormularioReserva ({ exposicionInicial }) {
     const [formulario, setFormulario] = useState({nombre: "", email: "", fecha: "", entradas: 1, exposiciones: exposicionInicial ? [exposicionInicial] : []});

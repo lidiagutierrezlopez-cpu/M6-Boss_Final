@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
 
                 <footer className="border-t border-borde">
                     <div className="contenedor py-6 text-sm text-suave">
-                        <h2>Museo en tu bolsillo</h2>
+                        <p className="font-titulo text-texto">Museo en tu bolsillo</p>
                         <p>Lidia Gutiérrez López</p>
                     </div>
                 </footer>

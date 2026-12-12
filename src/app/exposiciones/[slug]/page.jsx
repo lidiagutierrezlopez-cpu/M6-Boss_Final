@@ -10,8 +10,14 @@ export default async function Page ({ params }) {
     const { slug } = await params;
     const expo = exposiciones.find((e) => e.slug === slug);
     if (!expo) notFound();
-
-    const obras = await obtenerObrasPorDepartamento(expo.departamento);
+    
+    let hayError = false;
+    let obras = []
+    try {
+        obras = await obtenerObrasPorDepartamento(expo.departamento);
+    } catch {
+        hayError = true;
+    }
 
     return (
         <section className="ficha">
@@ -24,7 +30,9 @@ export default async function Page ({ params }) {
                     Reservar visita
                 </Link>
             </div>
-            {obras.map((obra) => (
+            {hayError && <p className="text-suave">No se han podido cargar las obras. Inténtalo más tarde.</p>}
+            {!hayError && obras.length === 0 && <p className="text-suave">No se han encontrado obras</p>}
+            {!hayError && obras.length !== 0 && obras.map((obra) => (
                 <TarjetaObra key={obra.id} obra={obra} />
             ))}
         </section>

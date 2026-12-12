@@ -53,7 +53,7 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 
 **Problema:** la API y la página de "Mis reservas" tenían que ver los mismos datos.
 **Alternativa descartada:** un `const reservas = []` en un módulo. El temario explica que Next empaqueta por separado las páginas y los Route Handlers, así que cada uno tendría su propia copia y lo creado por la API no aparecería en la página.
-**Decisión:** guardar el array en `globalThis`. Además, en "Mis reservas" uso `force-dynamic` para que no se genere una sola vez en el build con la lista vacía.
+**Decisión:** guardar el array en `globalThis`. Además, en "Mis reservas" uso `force-dynamic` para que no se genere una sola vez en el build con la lista vacía. Esta persistencia es temporal: se pierde al reiniciar el servidor, y en Vercel cada instancia tiene su propia memoria, así que las reservas pueden no aparecer entre peticiones. En una aplicación real usaría una base de datos.
 
 ### 2. El buscador de la colección sin `'use client'`
 

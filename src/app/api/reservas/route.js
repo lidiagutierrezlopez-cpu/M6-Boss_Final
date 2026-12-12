@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { reservas } from "@/datos/reservas";
 import { esquemaReserva } from "@/datos/esquemaReserva";
 
+export const dynamic = "force-dynamic";
+
 export function GET () {
     return NextResponse.json(reservas);
 }
