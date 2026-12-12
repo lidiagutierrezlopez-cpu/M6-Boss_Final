@@ -9,5 +9,5 @@ export default function BotonCancelar ({ id }) {
         if (respuesta.ok) router.refresh();
     }
 
-    return <button className="text-sm text-error hover:underline" onClick={cancelar}>Cancelar reserva</button>;
+    return <button type="button" className="text-sm text-error hover:underline" onClick={cancelar}>Cancelar reserva</button>;
 }

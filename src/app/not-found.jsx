@@ -4,9 +4,8 @@ export default function NotFound (){
     return (
         <section className="seccion text-center">
             <h1 className="text-suave">Página no encontrada</h1>
-            <Link className="boton" href="/">
-                <p className="text-suave mb-6">Volver a la página de inicio</p>
-            </Link>
+            <p className="text-suave mb-6">La página no existe</p>
+            <Link className="boton" href="/">Volver al inicio</Link>
         </section>
     );
 }

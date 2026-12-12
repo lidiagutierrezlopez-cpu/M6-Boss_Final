@@ -26,7 +26,7 @@ export async function obtenerObra(id) {
     
     const respuesta = await fetch(url, {next: { revalidate: 86400 }});
     
-    if(respuesta.status === 404) return null;
+    if (respuesta.status === 404) return null;
     if (!respuesta.ok) throw new Error();
     
     const datos = await respuesta.json();

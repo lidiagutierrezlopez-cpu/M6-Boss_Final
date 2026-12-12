@@ -33,7 +33,7 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 |---|---|---|
 | `GET` | `/api/reservas` | 200 con la lista de reservas |
 | `POST` | `/api/reservas` | 201 con la reserva creada, 400 si los datos no son válidos |
-| `GET` | `/api/reservas/[id]` | 200 con la reserva borrada, 404 si no existe |
+| `GET` | `/api/reservas/[id]` | 200 con la reserva, 404 si no existe |
 | `DELETE` | `/api/reservas/[id]` | 204 sin contenido, 404 si no existe |
 
 La API la consume la propia app: el formulario hace el `POST` y el botón de cancelar hace el `DELETE`.

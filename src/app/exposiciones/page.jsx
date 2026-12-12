@@ -7,7 +7,7 @@ export default function Page () {
             <h1>Exposiciones</h1>
             <div className="cuadricula">
                 {exposiciones.map((expo) => (
-                    <Link className="tarjeta block" key={expo.titulo} href={`/exposiciones/${expo.slug}`}>
+                    <Link className="tarjeta block" key={expo.slug} href={`/exposiciones/${expo.slug}`}>
                         <img className="w-full aspect-video object-cover" src={expo.imagen} alt={expo.titulo} />
                         <div className="p-4">
                             <h3>{expo.titulo}</h3>

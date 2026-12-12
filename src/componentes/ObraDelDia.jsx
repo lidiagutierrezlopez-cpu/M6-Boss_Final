@@ -8,7 +8,7 @@ export default async function ObraDelDia (){
         if (!obra) throw new Error();
     } catch {
         return (
-            <section className="text-suave">
+            <section className="seccion text-suave">
                 <p>No se ha podido cargar la obra del día</p>
             </section>
         );
@@ -21,7 +21,7 @@ export default async function ObraDelDia (){
                 <img className="w-full rounded-lg max-h-[70vh] object-contain" src={obra.images.web.url} alt={obra.title} />
                 <div>
                     <h3>{obra.title}</h3>
-                    <p className="text-suave">{obra.creators[0]?.description ?? "Autor desconocido"}</p>
+                    {obra.description && <p className="text-suave">{obra.creators?.[0]?.description ?? "Autor desconocido"}</p>}
                     <p>{obra.description}</p>
                 </div>
             </Link>

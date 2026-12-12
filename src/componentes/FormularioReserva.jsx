@@ -16,13 +16,13 @@ export default function FormularioReserva ({ exposicionInicial }) {
         if (formulario.exposiciones.includes(slug)) {
             setFormulario({...formulario, exposiciones: formulario.exposiciones.filter((s) => s !== slug)});
         } else {
-            setFormulario({...formulario, exposiciones: [...formulario.exposiciones, slug]})
+            setFormulario({...formulario, exposiciones: [...formulario.exposiciones, slug]});
         }
     }
 
     async function manejarEnvio(e) {
         e.preventDefault();
-        setEnviado(false)
+        setEnviado(false);
 
         const datos = {...formulario, entradas: Number(formulario.entradas)};
         const resultado = esquemaReserva.safeParse(datos);

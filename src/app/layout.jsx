@@ -1,7 +1,7 @@
 import "./globals.css";
 import Link from "next/link";
 
-export const metadata = {title: "Museo en tu bolsillo", description: "Museo digital"};
+export const metadata = {title: "Museo en tu bolsillo", description: "Explora obras del Cleveland Museum of Art, descubre exposiciones temáticas y reserva tu visita."};
 
 export default function RootLayout({ children }) {
     return (
