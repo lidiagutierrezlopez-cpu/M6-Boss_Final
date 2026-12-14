@@ -9,7 +9,7 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 - **Inicio:** obra del día (cambia cada 24 horas) y carrusel de exposiciones.
 - **Colección:** obras de la API de Cleveland con buscador.
 - **Ficha de obra** (`/coleccion/[id]`): imagen, autor, fecha, técnica, departamento y descripción.
-- **Exposiciones** (`/exposiciones/[slug]`): cinco salas temáticas, cada una con las obras de un departamento del museo.
+- **Exposiciones** (`/exposiciones/[slug]`): cinco salas temáticas, cada una con las obras de un departamento del museo. Tienen un layout propio con un submenú para saltar de una sala a otra.
 - **Reservas:** formulario para reservar una visita a una o varias exposiciones. Si entras desde el carrusel, la exposición ya viene marcada.
 - **Mis reservas:** lista de reservas hechas, con opción de cancelarlas.
 - Modo oscuro automático según el sistema.
@@ -44,8 +44,8 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 
 - `CarruselExposiciones`: estado del índice y botones. Recibe las exposiciones por props desde la página de servidor.
 - `FormularioReserva`: estado del formulario y envío a la API. También recibe las exposiciones por props.
-- `BotonCancelar`: llama al `DELETE` y refresca la página con `router.refresh()`.
-- `error.jsx`: Next lo exige.
+- `BotonCancelar`: llama al `DELETE`, refresca la página con `router.refresh()` y muestra un aviso si falla.
+- Los `error.jsx`(el general, el de la ficha de obra y el de las exposiciones): Next exige que sean de cliente.
 
 Uso `<img>` en lugar de `next/image` porque ese componente queda fuera del temario de la unidad, y las imágenes de Cleveland requerirían configurar dominios externos.
 

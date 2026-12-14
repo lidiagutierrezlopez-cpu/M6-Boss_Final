@@ -33,16 +33,18 @@ export default function FormularioReserva ({ exposicionInicial, exposiciones }) 
         let respuesta;
         try {
             respuesta = await fetch("/api/reservas", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)});
+            
+            if (!respuesta.ok) {
+                const datosError = await respuesta.json();
+                setError(datosError.error);
+                return;
+            }
         } catch {
             setError("No se ha podido enviar la reserva. Inténtalo de nuevo");
             return;
         }
         
-        if (!respuesta.ok) {
-            const datosError = await respuesta.json();
-            setError(datosError.error);
-            return;
-        }
+        
         setError("");
         setEnviado(true);
         setFormulario({nombre: "", email: "", fecha: "", entradas: 1, exposiciones: []});

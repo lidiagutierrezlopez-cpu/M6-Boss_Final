@@ -19,5 +19,5 @@ export async function GET (request, { params }) {
     const reserva = reservas.find((r) => r.id === id);
     if (!reserva) return NextResponse.json({error: "Reserva no encontrada"}, {status: 404});
 
-    return NextResponse.json(reserva)
+    return NextResponse.json(reserva);
 }
