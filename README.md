@@ -43,7 +43,7 @@ La API la consume la propia app: el formulario hace el `POST` y el botón de can
 Todo es Server Component por defecto. Solo llevan `'use client'` los componentes que necesitan interactividad o APIs del navegador:
 
 - `CarruselExposiciones`: estado del índice y botones. Recibe las exposiciones por props desde la página de servidor.
-- `FormularioReserva`: estado del formulario y envío a la API. También recibe las exposiciones por props.
+- `FormularioReserva`: estado del formulario y envío a la API. También recibe las exposiciones por props. El formulario importa el esquema de Zod, lo que añade la librería al JavaScript del cliente. Lo mantengo porque permite avisar de los errores al momento, sin esperar al servidor, y la API vuelve a validar igualmente.
 - `BotonCancelar`: llama al `DELETE`, refresca la página con `router.refresh()` y muestra un aviso si falla.
 - Los `error.jsx` (el general, el de la ficha de obra y el de las exposiciones): Next exige que sean de cliente.
 
@@ -55,7 +55,7 @@ Uso `<img>` en lugar de `next/image` porque ese componente queda fuera del temar
 
 **Problema:** la API y la página de "Mis reservas" tenían que ver los mismos datos.
 **Alternativa descartada:** un `const reservas = []` en un módulo. El temario explica que Next empaqueta por separado las páginas y los Route Handlers, así que cada uno tendría su propia copia y lo creado por la API no aparecería en la página.
-**Decisión:** guardar el array en `globalThis`. Además, en "Mis reservas" uso `force-dynamic` para que no se genere una sola vez en el build con la lista vacía. Esta persistencia es temporal: se pierde al reiniciar el servidor, y en Vercel cada instancia tiene su propia memoria, así que las reservas pueden no aparecer entre peticiones. En una aplicación real usaría una base de datos.
+**Decisión:** guardar el array en `globalThis`. Además, en "Mis reservas" uso `force-dynamic` para que no se genere una sola vez en el build con la lista vacía. Esta persistencia es temporal: se pierde al reiniciar el servidor, y en Vercel cada instancia tiene su propia memoria, así que las reservas pueden no aparecer entre peticiones. En una aplicación real usaría una base de datos. La página de Mis reservas lee el almacén directamente en lugar de hacer fetch a /api/reservas: es un Server Component que se ejecuta en el mismo servidor, así que llamar a mi propia API sería una petición HTTP innecesaria. La API la uso desde el cliente (el formulario y el botón de cancelar), que es quien no puede leer el almacén.
 
 ### 2. El buscador de la colección sin `'use client'`
 
