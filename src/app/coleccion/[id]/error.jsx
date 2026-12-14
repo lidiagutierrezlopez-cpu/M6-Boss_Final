@@ -1,7 +1,7 @@
 'use client';
 import Link from "next/link";
 
-export default function ErrorColeccion({ error, reset }) {
+export default function ErrorColeccion({ reset }) {
     return (
         <section className="seccion text-center">
             <h2>Algo ha fallado</h2>

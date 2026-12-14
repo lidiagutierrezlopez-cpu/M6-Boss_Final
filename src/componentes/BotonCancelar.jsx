@@ -5,19 +5,22 @@ import { useState } from "react";
 export default function BotonCancelar ({ id }) {
     const [error, setError] = useState("");
     const router = useRouter();
-
+    
     async function cancelar () {
+        let respuesta;
         try {
-            const respuesta = await fetch(`/api/reservas/${id}`, {method: "DELETE"});
+            respuesta = await fetch(`/api/reservas/${id}`, {method: "DELETE"});
         } catch {
             setError("No se ha podido cancelar la reserva");
+            return;
         }
         
         if (!respuesta.ok) {
             setError("No se ha podido cancelar la reserva");
-        } else {
-            router.refresh();
+            return;
         }
+        
+        router.refresh();
     }
 
     return (

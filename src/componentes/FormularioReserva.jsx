@@ -34,7 +34,7 @@ export default function FormularioReserva ({ exposicionInicial, exposiciones }) 
         try {
             respuesta = await fetch("/api/reservas", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)});
         } catch {
-            setError("No se ha podido cancelar la reserva");
+            setError("No se ha podido enviar la reserva. Inténtalo de nuevo");
             return;
         }
         

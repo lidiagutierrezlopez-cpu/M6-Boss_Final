@@ -1,7 +1,9 @@
 export default function Loading() {
     return (
-        <p>
-            Cargando exposiciones...
-        </p>
+        <div className="cuadricula">
+            {Array.from({ length: 8 }).map((a, i) => (
+                <div key={i} className="tarjeta aspect-square animate-pulse" />
+            ))}
+        </div>
     );
 }

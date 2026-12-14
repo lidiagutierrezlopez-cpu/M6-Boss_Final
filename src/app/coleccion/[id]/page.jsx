@@ -34,8 +34,9 @@ export async function generateMetadata({ params }) {
     try {
         obra = await obtenerObra(id);
     } catch {
-        obra = {title: "Obra no encontrada"}
+        return {title: "Colección"};
     }
+    if (!obra) return { title: "Obra no encontrada" };
     
     return {title: obra.title};
 }
