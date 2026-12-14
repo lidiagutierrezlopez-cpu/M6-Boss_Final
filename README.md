@@ -45,7 +45,7 @@ Todo es Server Component por defecto. Solo llevan `'use client'` los componentes
 - `CarruselExposiciones`: estado del índice y botones. Recibe las exposiciones por props desde la página de servidor.
 - `FormularioReserva`: estado del formulario y envío a la API. También recibe las exposiciones por props.
 - `BotonCancelar`: llama al `DELETE`, refresca la página con `router.refresh()` y muestra un aviso si falla.
-- Los `error.jsx`(el general, el de la ficha de obra y el de las exposiciones): Next exige que sean de cliente.
+- Los `error.jsx` (el general, el de la ficha de obra y el de las exposiciones): Next exige que sean de cliente.
 
 Uso `<img>` en lugar de `next/image` porque ese componente queda fuera del temario de la unidad, y las imágenes de Cleveland requerirían configurar dominios externos.
 
@@ -71,6 +71,12 @@ Uso `<img>` en lugar de `next/image` porque ese componente queda fuera del temar
 
 **Alternativa descartada:** un botón para cambiar de modo, porque habría necesitado un componente de cliente más y guardar la elección en `localStorage`.
 **Decisión:** los colores del `@theme` tienen nombres según su función (`fondo`, `superficie`, `acento`...), y en modo oscuro solo cambio el valor de esas variables con `prefers-color-scheme`. Así no hay ninguna clase `dark:` en el código, y todos los componentes se adaptan solos.
+
+## Tests
+
+Uso Vitest para probar el esquema de validación de las reservas (`datos/esquemaReserva.js`), porque es una función pura y es la pieza que comparten el formulario y la API.
+
+Los tests están en `datos/esquemaReserva.test.js` y comprueban que una reserva válida se acepta, y que se rechazan los casos límite: nombre demasiado corto, email sin formato válido, 0 entradas, más de 10 entradas, ninguna exposición, una exposición que no existe y la fecha vacía. En los casos con mensaje propio, también comprueban que el mensaje es el correcto.
 
 ## Uso de IA
 
