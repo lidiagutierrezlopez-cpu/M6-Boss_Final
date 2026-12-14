@@ -17,7 +17,7 @@ export async function POST (request) {
     }
     
     const resultado = esquemaReserva.safeParse(datos);
-    if (!resultado.success) return NextResponse.json({error: resultado.error.issues[0].message}, {status: 400});
+    if (!resultado.success) return NextResponse.json({errores: resultado.error.issues.map((i) => i.message)}, {status: 400});
 
     const nueva = {id: crypto.randomUUID(), ...resultado.data};
 

@@ -1,9 +1,8 @@
 'use client';
 import { useState } from "react";
 import { esquemaReserva } from "@/datos/esquemaReserva";
-import exposiciones from "@/datos/exposiciones";
 
-export default function FormularioReserva ({ exposicionInicial }) {
+export default function FormularioReserva ({ exposicionInicial, exposiciones }) {
     const [formulario, setFormulario] = useState({nombre: "", email: "", fecha: "", entradas: 1, exposiciones: exposicionInicial ? [exposicionInicial] : []});
     const [error, setError] = useState("");
     const [enviado, setEnviado] = useState(false);
@@ -31,7 +30,14 @@ export default function FormularioReserva ({ exposicionInicial }) {
             return;
         }
 
-        const respuesta = await fetch("/api/reservas", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)});
+        let respuesta;
+        try {
+            respuesta = await fetch("/api/reservas", { method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)});
+        } catch {
+            setError("No se ha podido cancelar la reserva");
+            return;
+        }
+        
         if (!respuesta.ok) {
             const datosError = await respuesta.json();
             setError(datosError.error);

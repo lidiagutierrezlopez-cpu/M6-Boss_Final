@@ -13,7 +13,7 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 - **Reservas:** formulario para reservar una visita a una o varias exposiciones. Si entras desde el carrusel, la exposición ya viene marcada.
 - **Mis reservas:** lista de reservas hechas, con opción de cancelarlas.
 - Modo oscuro automático según el sistema.
-- Páginas propias para errores y para rutas que no existen. Si falla la API de Cleveland en la colección o en una exposición, solo esa parte muestra un aviso y el resto de la página sigue funcionando.
+- Páginas propias para errores y para rutas que no existen. Si falla la API de Cleveland en la colección o en una exposición, solo esa parte muestra un aviso y el resto de la página sigue funcionando. Y con páginas de error propias en la ficha de obra y en las exposiciones
 
 ## Rutas
 
@@ -32,7 +32,7 @@ Aplicación web de un museo hecha con Next.js 16 y App Router. Junta mis entrega
 | Método | Ruta | Respuestas |
 |---|---|---|
 | `GET` | `/api/reservas` | 200 con la lista de reservas |
-| `POST` | `/api/reservas` | 201 con la reserva creada, 400 si los datos no son válidos o el cuerpo no es JSON |
+| `POST` | `/api/reservas` | 201 con la reserva creada, 400 con el primer error y la lista completa de errores de validación |
 | `GET` | `/api/reservas/[id]` | 200 con la reserva, 404 si no existe |
 | `DELETE` | `/api/reservas/[id]` | 204 sin contenido, 404 si no existe |
 
@@ -43,7 +43,7 @@ La API la consume la propia app: el formulario hace el `POST` y el botón de can
 Todo es Server Component por defecto. Solo llevan `'use client'` los componentes que necesitan interactividad o APIs del navegador:
 
 - `CarruselExposiciones`: estado del índice y botones. Recibe las exposiciones por props desde la página de servidor.
-- `FormularioReserva`: estado del formulario y envío a la API.
+- `FormularioReserva`: estado del formulario y envío a la API. También recibe las exposiciones por props
 - `BotonCancelar`: llama al `DELETE` y refresca la página con `router.refresh()`.
 - `error.jsx`: Next lo exige.
 

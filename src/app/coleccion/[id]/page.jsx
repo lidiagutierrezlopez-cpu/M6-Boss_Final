@@ -29,10 +29,13 @@ export default async function Page ({ params }) {
 
 export async function generateMetadata({ params }) {
     const { id } = await params;
+    let obra;
 
-    const obra = await obtenerObra(id);
-
-    if (!obra || !obra.title) return {title: "Obra no encontrada"};
-
+    try {
+        obra = await obtenerObra(id);
+    } catch {
+        obra = {title: "Obra no encontrada"}
+    }
+    
     return {title: obra.title};
 }

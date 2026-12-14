@@ -1,6 +1,6 @@
 'use client';
 
-export default function ErrorGeneral({ error, reset }) {
+export default function ErrorGeneral({ reset }) {
     return (
         <section className="seccion text-center">
             <h2>Algo ha fallado</h2>
